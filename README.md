@@ -15,7 +15,7 @@ Repository ini berisi kumpulan dokumentasi, kertas kerja pemeriksaan (KKP), simu
 | :--- | :--- | :--- |
 | **Pertemuan 1** | [PERTEMUAN 1](./PERTEMUAN%201) | Dokumen KKP B200 & Simulasi Kasus Audit |
 | **Pertemuan 2** | [PERTEMUAN 2](./PERTEMUAN%202) | [Buka Aplikasi Web (Google Apps Script)](https://script.google.com/macros/s/AKfycbx3YoKpIk21AqmqYsFwBsbL1a_CICKyVK8txTvgEBigRRfz0whgVatvmX4VxfEAAnCi/exec) |
-| **Pertemuan 3** | [PERTEMUAN 3](./PERTEMUAN%203) | [Anatomi Interaktif (Google Sites)](https://sites.google.com/d/19utMDhu6YSjIZQVtnPSNYdE6dP-mEiXM/p/1M7kn-QbgA54jIJTGGs2ziNKRYVBIn7by/edit) • [Livebook 3D (Google Sites)](https://sites.google.com/d/1Svw1qanDQsCN6MCDmavFjq1o8HLfLGU0/p/1utwldnnetiY19CCTWDAmKHXmPCUg1PK_/edit) |
+| **Pertemuan 3** | [PERTEMUAN 3](./PERTEMUAN%203) | [Livebook 3D (Google Sites)](https://sites.google.com/d/19utMDhu6YSjIZQVtnPSNYdE6dP-mEiXM/p/1M7kn-QbgA54jIJTGGs2ziNKRYVBIn7by/edit) • [Anatomi Interaktif (Google Sites)](https://sites.google.com/d/1Svw1qanDQsCN6MCDmavFjq1o8HLfLGU0/p/1utwldnnetiY19CCTWDAmKHXmPCUg1PK_/edit) |
 | **Pertemuan 4** | [PERTEMUAN 4](./PERTEMUAN%204) | [Aplikasi Audit Sampling PT ABC (AI Studio)](https://pt-abc-sebastian-294-audit-f.ai.studio/) |
 | **Pertemuan 5** | [PERTEMUAN 5](./PERTEMUAN%205) | [Diorama Interaktif 3D KKP B200 (Google Sites)](https://sites.google.com/view/dioramainteraktif3dkkpb200-kap/full-page-embed) |
 | **Pertemuan 6** | [PERTEMUAN 6](./PERTEMUAN%206) | [Tonton Hasil Video (Google Drive)](https://drive.google.com/file/d/1N_3f9pKiCzKbOIFg50TZ3NCLS7HVR4Aw/view?usp=sharing) |
@@ -46,8 +46,8 @@ Fokus pada logika berpikir siklus audit, simulasi kasus, serta penyusunan Kertas
 
 ### 📁 [Pertemuan 3 — Anatomi Interaktif & Livebook 3D](./PERTEMUAN%203)
 * **Aplikasi Web:**
-  * [Tautan 1 — Anatomi Interaktif](https://sites.google.com/d/19utMDhu6YSjIZQVtnPSNYdE6dP-mEiXM/p/1M7kn-QbgA54jIJTGGs2ziNKRYVBIn7by/edit)
-  * [Tautan 2 — Livebook 3D](https://sites.google.com/d/1Svw1qanDQsCN6MCDmavFjq1o8HLfLGU0/p/1utwldnnetiY19CCTWDAmKHXmPCUg1PK_/edit)
+  * [Tautan 1 — Livebook 3D](https://sites.google.com/d/19utMDhu6YSjIZQVtnPSNYdE6dP-mEiXM/p/1M7kn-QbgA54jIJTGGs2ziNKRYVBIn7by/edit)
+  * [Tautan 2 — Anatomi Interaktif](https://sites.google.com/d/1Svw1qanDQsCN6MCDmavFjq1o8HLfLGU0/p/1utwldnnetiY19CCTWDAmKHXmPCUg1PK_/edit)
 * **Daftar File:**
   * `anatomi interaktif` *(HTML)*
   * `livebook 3D` *(HTML)*
