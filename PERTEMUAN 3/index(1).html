@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anatomi Interaktif KKP B.200 - Audit Inspection Rig</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        rigDark: '#080d16',
+                        panelDark: '#0f172a',
+                        cardDark: '#131e32',
+                        borderDark: '#1e293b',
+                        cyanGlow: '#06b6d4',
+                        emeraldGlow: '#10b981',
+                        amberGlow: '#f59e0b',
+                        roseGlow: '#ef4444',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for dark tech aesthetic */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06b6d4;
+        }
+
+        /* Pulse animations for indicators */
+        @keyframes pulseGlowRed {
+            0%, 100% { filter: drop-shadow(0 0 4px #ef4444); opacity: 1; }
+            50% { filter: drop-shadow(0 0 12px #ef4444); opacity: 0.75; }
+        }
+        @keyframes pulseGlowGreen {
+            0%, 100% { filter: drop-shadow(0 0 4px #10b981); opacity: 1; }
+            50% { filter: drop-shadow(0 0 14px #10b981); opacity: 0.8; }
+        }
+        .glow-red {
+            animation: pulseGlowRed 1.8s infinite ease-in-out;
+        }
+        .glow-green {
+            animation: pulseGlowGreen 2s infinite ease-in-out;
+        }
+        .gauge-transition {
+            transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), stroke 0.3s ease;
+        }
+        .gantry-transition {
+            transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+    </style>
+</head>
+<body class="bg-rigDark text-slate-100 min-h-screen flex flex-col items-center justify-start p-3 sm:p-6 antialiased selection:bg-cyan-500 selection:text-black">
+
+<!-- Main Rig Container Frame -->
+<main class="w-full max-w-6xl bg-panelDark border border-borderDark rounded-2xl shadow-2xl shadow-black/80 overflow-hidden flex flex-col my-auto">
+    
+    <!-- Header Topbar -->
+    <header class="px-5 py-4 bg-slate-900/90 border-b border-borderDark flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center space-x-3">
+            <div class="h-3.5 w-3.5 rounded-full bg-cyan-400 animate-ping"></div>
+            <div>
+                <div class="flex items-center space-x-2">
+                    <span class="font-mono text-xs font-bold tracking-wider text-cyan-400">FIG 01. INSPECTION RIG B.200</span>
+                    <span class="text-[10px] bg-cyan-950/80 text-cyan-300 border border-cyan-800/60 px-2 py-0.5 rounded font-mono">SIMULATION KKP</span>
+                </div>
+                <h1 class="text-base sm:text-lg font-bold text-white tracking-tight">PT NUSANTARA ELEKTRO MANDIRI — SALES & RECEIVABLES</h1>
+            </div>
+        </div>
+        <div class="flex items-center gap-2">
+            <span class="font-mono text-xs bg-slate-800 border border-slate-700 text-slate-300 px-3 py-1.5 rounded-md flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                SPAP SA 320 / PSAK 72
+            </span>
+            <button onclick="toggleInfoModal(true)" class="p-1.5 text-slate-400 hover:text-cyan-400 transition" title="Panduan KKP">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Workspace Grid -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 p-4 sm:p-6">
+        
+        <!-- Left: SVG Rig Visual Simulator (7 cols) -->
+        <div class="lg:col-span-7 flex flex-col gap-4">
+            <div class="relative bg-[#070b14] border border-borderDark rounded-xl p-3 sm:p-4 flex flex-col items-center justify-between overflow-hidden shadow-inner">
+                
+                <!-- HUD Overlay Status Badges -->
+                <div class="w-full flex items-center justify-between z-10 font-mono text-xs text-slate-400">
+                    <div class="flex items-center space-x-2 bg-slate-900/80 px-2.5 py-1 rounded border border-slate-800">
+                        <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                        <span>BENCH POSITION: <span id="posIndicator" class="text-cyan-400 font-semibold">STAGE 0/5</span></span>
+                    </div>
+                    <div class="flex items-center space-x-2 bg-slate-900/80 px-2.5 py-1 rounded border border-slate-800">
+                        <span>BEARING LOAD: <span id="needleDegrees" class="text-amber-400 font-semibold">+60.0° [MAX]</span></span>
+                    </div>
+                </div>
+
+                <!-- Isometric SVG Inspection Rig -->
+                <svg id="rigSvg" class="w-full h-80 sm:h-96 my-2 drop-shadow-md select-none" viewBox="0 0 540 380" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="slabTopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#1e293b"/>
+                            <stop offset="50%" stop-color="#152033"/>
+                            <stop offset="100%" stop-color="#0f172a"/>
+                        </linearGradient>
+                        <linearGradient id="metalRail" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#64748b"/>
+                            <stop offset="50%" stop-color="#94a3b8"/>
+                            <stop offset="100%" stop-color="#475569"/>
+                        </linearGradient>
+                        <linearGradient id="gaugeHousing" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stop-color="#334155"/>
+                            <stop offset="100%" stop-color="#0f172a"/>
+                        </linearGradient>
+                        <radialGradient id="stageGlow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.3"/>
+                            <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+
+                    <!-- Tech Grid Floor -->
+                    <g opacity="0.35">
+                        <path d="M 30 190 L 270 70 L 510 190 L 270 310 Z" fill="none" stroke="#334155" stroke-width="1" stroke-dasharray="6,4"/>
+                        <path d="M 90 190 L 270 100 L 450 190 L 270 280 Z" fill="none" stroke="#1e293b" stroke-width="1"/>
+                        <line x1="270" y1="70" x2="270" y2="310" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,3"/>
+                        <line x1="30" y1="190" x2="510" y2="190" stroke="#1e293b" stroke-width="1" stroke-dasharray="3,3"/>
+                    </g>
+
+                    <!-- Radial Glow under Rig -->
+                    <ellipse cx="270" cy="205" rx="180" ry="85" fill="url(#stageGlow)"/>
+
+                    <!-- Isometric Slab Baseplate -->
+                    <!-- Top Face -->
+                    <polygon points="110,195 270,115 430,195 270,275" fill="url(#slabTopGrad)" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.5"/>
+                    <!-- Left Side Face -->
+                    <polygon points="110,195 270,275 270,295 110,215" fill="#0b1322" stroke="#1e293b" stroke-width="1.5"/>
+                    <!-- Right Side Face -->
+                    <polygon points="270,275 430,195 430,215 270,295" fill="#070c16" stroke="#1e293b" stroke-width="1.5"/>
+
+                    <!-- Dampener Mounts (Feet) -->
+                    <circle cx="110" cy="215" r="5.5" fill="#475569" stroke="#64748b" stroke-width="1"/>
+                    <circle cx="270" cy="295" r="6" fill="#475569" stroke="#64748b" stroke-width="1"/>
+                    <circle cx="430" cy="215" r="5.5" fill="#475569" stroke="#64748b" stroke-width="1"/>
+
+                    <!-- Guide Rails (Isometric Gantry Tracks) -->
+                    <line x1="175" y1="165" x2="335" y2="245" stroke="url(#metalRail)" stroke-width="5" stroke-linecap="round"/>
+                    <line x1="205" y1="150" x2="365" y2="230" stroke="url(#metalRail)" stroke-width="5" stroke-linecap="round"/>
+
+                    <!-- Carriage Stop Blocks -->
+                    <rect x="168" y="158" width="8" height="12" fill="#64748b" rx="2"/>
+                    <rect x="360" y="222" width="8" height="12" fill="#64748b" rx="2"/>
+
+                    <!-- Sliding Carriage Platform (Adjusts position via JS) -->
+                    <g id="carriageGroup" class="gantry-transition" transform="translate(0, 0)">
+                        <!-- Carriage Body (Isometric block) -->
+                        <polygon points="230,175 275,152 305,167 260,190" fill="#0891b2" stroke="#22d3ee" stroke-width="1.5"/>
+                        <polygon points="230,175 260,190 260,200 230,185" fill="#0e7490" stroke="#0891b2" stroke-width="1"/>
+                        <polygon points="260,190 305,167 305,177 260,200" fill="#155e75" stroke="#0891b2" stroke-width="1"/>
+
+                        <!-- Inspection Probe Tool -->
+                        <line x1="267" y1="171" x2="267" y2="135" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="267" cy="133" r="3" fill="#ffffff"/>
+                        <!-- Target focal laser beam down -->
+                        <line x1="267" y1="171" x2="267" y2="183" stroke="#f43f5e" stroke-width="1.5" stroke-dasharray="2,2"/>
+                        <circle cx="267" cy="183" r="1.5" fill="#f43f5e"/>
+                    </g>
+
+                    <!-- Central Pillar Dial Gauge Assembly -->
+                    <g transform="translate(270, 92)">
+                        <!-- Solid Stand Support -->
+                        <line x1="0" y1="30" x2="0" y2="72" stroke="#475569" stroke-width="7" stroke-linecap="round"/>
+                        <line x1="-12" y1="72" x2="12" y2="72" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+
+                        <!-- Dial Outer Rim Housing -->
+                        <circle cx="0" cy="0" r="48" fill="url(#gaugeHousing)" stroke="#64748b" stroke-width="3.5"/>
+                        <!-- Dial Faceplate -->
+                        <circle cx="0" cy="0" r="41" fill="#0b1322" stroke="#1e293b" stroke-width="1.5"/>
+
+                        <!-- Dial Limit Color Arcs (Green = Tolerable, Red = Material Misstatement) -->
+                        <!-- Clean Zone Arc: Left (-60° to 0°) -->
+                        <path d="M -30 18 A 35 35 0 0 1 0 -35" fill="none" stroke="#10b981" stroke-width="4" stroke-linecap="round"/>
+                        <!-- Alert Zone Arc: Right (0° to +60°) -->
+                        <path d="M 0 -35 A 35 35 0 0 1 30 18" fill="none" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+
+                        <!-- Threshold Marker (Planning Materiality PM Indicator at zero top) -->
+                        <line x1="0" y1="-32" x2="0" y2="-38" stroke="#f59e0b" stroke-width="2"/>
+                        <text x="0" y="-40" font-family="JetBrains Mono" font-size="7" fill="#fbbf24" text-anchor="middle" font-weight="700">PM</text>
+
+                        <!-- Scale graduation tick marks -->
+                        <circle cx="0" cy="0" r="35" fill="none" stroke="#334155" stroke-dasharray="2, 7" stroke-width="1.5"/>
+
+                        <!-- Rotating Needle Pivot & Arm -->
+                        <!-- Needle points up at 0deg, rotatable around (0,0) -->
+                        <g id="needleContainer" class="gauge-transition" style="transform-origin: 0px 0px; transform: rotate(60deg);">
+                            <line id="needleStick" x1="0" y1="0" x2="0" y2="-34" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/>
+                            <circle cx="0" cy="-28" r="1.5" fill="#ffffff"/>
+                        </g>
+                        <!-- Center Hub Cap -->
+                        <circle cx="0" cy="0" r="5" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+                        <circle cx="0" cy="0" r="2" fill="#0284c7"/>
+
+                        <!-- Gauge Text Label -->
+                        <text x="0" y="24" font-family="JetBrains Mono" font-size="6.5" fill="#94a3b8" text-anchor="middle" font-weight="600">MATERIALITY GAUGE</text>
+                    </g>
+
+                    <!-- Industrial Warning/Clean LED Indicator Module -->
+                    <g transform="translate(390, 140)">
+                        <rect x="-18" y="-18" width="36" height="48" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+                        <!-- LED Bulb with dynamic class -->
+                        <circle id="warningLed" class="glow-red" cx="0" cy="-2" r="9" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/>
+                        <text id="ledLabel" x="0" y="22" font-family="JetBrains Mono" font-size="6.5" fill="#f87171" text-anchor="middle" font-weight="700">FRAUD/ERR</text>
+                    </g>
+
+                    <!-- Dynamic Tolerance Range Sensor Ray -->
+                    <g id="toleranceSensor" opacity="0.6">
+                        <line x1="270" y1="92" x2="390" y2="140" stroke="#f59e0b" stroke-width="0.8" stroke-dasharray="3,3"/>
+                    </g>
+
+                    <!-- Stamped Model Identification on Rig Baseplate -->
+                    <text x="270" y="252" font-family="JetBrains Mono" font-size="8.5" fill="#475569" text-anchor="middle" font-weight="700" letter-spacing="1.5">
+                        KKP B.200 · AUDIT TEST BENCH RIG
+                    </text>
+                </svg>
+
+                <!-- Rig Footer Diagnostics -->
+                <div class="w-full flex flex-wrap items-center justify-between text-xs font-mono text-slate-400 border-t border-slate-800/80 pt-2 px-1">
+                    <span class="flex items-center gap-1.5">
+                        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span> Sensor Optik: AKTIF
+                    </span>
+                    <span class="text-slate-500">ISO 19011 / ISA 500 AUDIT EVIDENCE RIG</span>
+                </div>
+            </div>
+
+            <!-- Materiality Threshold Display Cards (SA 320) -->
+            <div class="grid grid-cols-2 gap-3 font-mono">
+                <div class="bg-cardDark border border-borderDark p-3 rounded-xl flex flex-col justify-between">
+                    <div class="flex items-center justify-between text-xs text-slate-400">
+                        <span>PLANNING MAT. (PM)</span>
+                        <span class="text-[10px] bg-cyan-950 text-cyan-400 border border-cyan-800 px-1 rounded">5% EBT</span>
+                    </div>
+                    <div class="text-lg font-bold text-cyan-400 mt-1">Rp 613,67 M</div>
+                    <p class="text-[11px] text-slate-400 font-sans mt-0.5">Ambang salah saji material laporan keuangan.</p>
+                </div>
+                <div class="bg-cardDark border border-borderDark p-3 rounded-xl flex flex-col justify-between">
+                    <div class="flex items-center justify-between text-xs text-slate-400">
+                        <span>TOLERABLE ERROR (TE)</span>
+                        <span class="text-[10px] bg-amber-950 text-amber-400 border border-amber-800 px-1 rounded">70% PM</span>
+                    </div>
+                    <div class="text-lg font-bold text-amber-400 mt-1">Rp 429,57 M</div>
+                    <p class="text-[11px] text-slate-400 font-sans mt-0.5">Batas toleransi akun Piutang & Penjualan.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Telemetry & Controls Panel (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col gap-4">
+            
+            <!-- Audit Opinion Hero Status Box -->
+            <div class="bg-cardDark border border-borderDark rounded-xl p-4 flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                    <span class="font-mono text-xs text-slate-400 font-bold uppercase tracking-wider">AUDIT OPINION STATUS</span>
+                    <span id="conclusionTag" class="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-800">UNADJUSTED RISK</span>
+                </div>
+                <div id="opinionStatusBadge" class="p-3 rounded-lg border text-center font-mono font-extrabold text-sm sm:text-base tracking-wide transition-all duration-300 bg-rose-950/40 border-rose-600 text-rose-400 shadow-lg shadow-rose-950/40">
+                    ADVERSE OPINION (TIDAK WAJAR)
+                </div>
+                <p id="opinionDescription" class="text-xs text-slate-400 leading-relaxed font-sans">
+                    Salah saji kumulatif melebihi Planning Materiality (Rp 613,67M). Laporan keuangan belum menyajikan secara wajar saldo Piutang Usaha & Penjualan.
+                </p>
+            </div>
+
+            <!-- Live Misstatement Readout -->
+            <div class="grid grid-cols-2 gap-3 font-mono">
+                <div class="bg-[#0b1322] border border-borderDark p-3 rounded-xl">
+                    <div class="text-[11px] text-slate-400">SISA SALAH SAJI NETTO</div>
+                    <div id="netMisstatementDisplay" class="text-lg sm:text-xl font-extrabold text-rose-400 mt-0.5">Rp 2.500,00 M</div>
+                    <div id="pmRatioDisplay" class="text-[10px] text-rose-300 mt-1">407,4% dari PM</div>
+                </div>
+                <div class="bg-[#0b1322] border border-borderDark p-3 rounded-xl">
+                    <div class="text-[11px] text-slate-400">KOREKSI LABA BERSIH</div>
+                    <div id="profitImpactDisplay" class="text-lg sm:text-xl font-extrabold text-rose-400 mt-0.5">-Rp 2.500,00 M</div>
+                    <div class="text-[10px] text-slate-400 mt-1">Dampak ke Laba Rugi</div>
+                </div>
+            </div>
+
+            <!-- Interactive AJE Checklist Controls -->
+            <div class="bg-cardDark border border-borderDark rounded-xl p-4 flex flex-col flex-grow">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="font-mono text-xs text-slate-300 font-bold tracking-wider">USULAN JURNAL PENYESUAIAN (AJE)</span>
+                    <span id="ajeCounterText" class="font-mono text-xs font-semibold text-cyan-400 bg-cyan-950/80 px-2 py-0.5 rounded border border-cyan-800">
+                        0 / 5 AKTIF
+                    </span>
+                </div>
+
+                <!-- AJE Item List with Interactive Details -->
+                <div class="flex flex-col gap-2 max-h-[310px] overflow-y-auto pr-1">
+                    
+                    <!-- AJE 1 -->
+                    <div class="aje-card border border-slate-800 hover:border-cyan-700/80 rounded-lg p-2.5 bg-slate-900/60 transition cursor-pointer" onclick="toggleCheckbox('aje1', event)">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-center space-x-2.5">
+                                <input type="checkbox" id="aje1" class="aje-cb w-4 h-4 rounded text-cyan-500 focus:ring-0 focus:ring-offset-0 bg-slate-800 border-slate-700 cursor-pointer" data-val="880" onchange="updateAuditRig()">
+                                <div>
+                                    <div class="font-semibold text-xs text-slate-200">AJE-1: Cutoff Sales (CV Bahari)</div>
+                                    <div class="text-[10px] text-slate-400 font-mono">FOB Destination dikirim 31 Des, tiba 3 Jan</div>
+                                </div>
+                            </div>
+                            <span class="font-mono text-xs font-bold text-rose-400">-Rp 880M</span>
+                        </div>
+                        <!-- Debit Credit Micro Detail -->
+                        <div class="mt-2 text-[10px] font-mono bg-black/40 p-1.5 rounded text-slate-300 border border-slate-800/80 flex justify-between">
+                            <span>(Dr) Penjualan 880M | (Cr) Piutang Usaha 880M</span>
+                            <span class="text-cyan-400">PSAK 72</span>
+                        </div>
+                    </div>
+
+                    <!-- AJE 2 -->
+                    <div class="aje-card border border-slate-800 hover:border-cyan-700/80 rounded-lg p-2.5 bg-slate-900/60 transition cursor-pointer" onclick="toggleCheckbox('aje2', event)">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-center space-x-2.5">
+                                <input type="checkbox" id="aje2" class="aje-cb w-4 h-4 rounded text-cyan-500 focus:ring-0 focus:ring-offset-0 bg-slate-800 border-slate-700 cursor-pointer" data-val="1250" onchange="updateAuditRig()">
+                                <div>
+                                    <div class="font-semibold text-xs text-slate-200">AJE-2: Sham Sales (PT Sentosa)</div>
+                                    <div class="text-[10px] text-slate-400 font-mono">Faktur fiktif tanpa dokumen jalan (Fraud)</div>
+                                </div>
+                            </div>
+                            <span class="font-mono text-xs font-bold text-rose-400">-Rp 1.250M</span>
+                        </div>
+                        <div class="mt-2 text-[10px] font-mono bg-black/40 p-1.5 rounded text-slate-300 border border-slate-800/80 flex justify-between">
+                            <span>(Dr) Penjualan 1.250M | (Cr) Piutang Usaha 1.250M</span>
+                            <span class="text-rose-400">SA 240</span>
+                        </div>
+                    </div>
+
+                    <!-- AJE 3 -->
+                    <div class="aje-card border border-slate-800 hover:border-cyan-700/80 rounded-lg p-2.5 bg-slate-900/60 transition cursor-pointer" onclick="toggleCheckbox('aje3', event)">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-center space-x-2.5">
+                                <input type="checkbox" id="aje3" class="aje-cb w-4 h-4 rounded text-cyan-500 focus:ring-0 focus:ring-offset-0 bg-slate-800 border-slate-700 cursor-pointer" data-val="320" onchange="updateAuditRig()">
+                                <div>
+                                    <div class="font-semibold text-xs text-slate-200">AJE-3: Void Order Billed</div>
+                                    <div class="text-[10px] text-slate-400 font-mono">PO dibatalkan pelanggan namun tetap tertagih</div>
+                                </div>
+                            </div>
+                            <span class="font-mono text-xs font-bold text-rose-400">-Rp 320M</span>
+                        </div>
+                        <div class="mt-2 text-[10px] font-mono bg-black/40 p-1.5 rounded text-slate-300 border border-slate-800/80 flex justify-between">
+                            <span>(Dr) Penjualan 320M | (Cr) Piutang Usaha 320M</span>
+                            <span class="text-cyan-400">Hak & Kewajiban</span>
+                        </div>
+                    </div>
+
+                    <!-- AJE 4 -->
+                    <div class="aje-card border border-slate-800 hover:border-cyan-700/80 rounded-lg p-2.5 bg-slate-900/60 transition cursor-pointer" onclick="toggleCheckbox('aje4', event)">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-center space-x-2.5">
+                                <input type="checkbox" id="aje4" class="aje-cb w-4 h-4 rounded text-cyan-500 focus:ring-0 focus:ring-offset-0 bg-slate-800 border-slate-700 cursor-pointer" data-val="-550" onchange="updateAuditRig()">
+                                <div>
+                                    <div class="font-semibold text-xs text-slate-200">AJE-4: Unbilled Shipment (Understatement)</div>
+                                    <div class="text-[10px] text-slate-400 font-mono">Barang terkirim 29 Des belum dibuat faktur</div>
+                                </div>
+                            </div>
+                            <span class="font-mono text-xs font-bold text-emerald-400">+Rp 550M</span>
+                        </div>
+                        <div class="mt-2 text-[10px] font-mono bg-black/40 p-1.5 rounded text-slate-300 border border-slate-800/80 flex justify-between">
+                            <span>(Dr) Piutang Usaha 550M | (Cr) Penjualan 550M</span>
+                            <span class="text-emerald-400">Kelengkapan</span>
+                        </div>
+                    </div>
+
+                    <!-- AJE 5 -->
+                    <div class="aje-card border border-slate-800 hover:border-cyan-700/80 rounded-lg p-2.5 bg-slate-900/60 transition cursor-pointer" onclick="toggleCheckbox('aje5', event)">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="flex items-center space-x-2.5">
+                                <input type="checkbox" id="aje5" class="aje-cb w-4 h-4 rounded text-cyan-500 focus:ring-0 focus:ring-offset-0 bg-slate-800 border-slate-700 cursor-pointer" data-val="600" onchange="updateAuditRig()">
+                                <div>
+                                    <div class="font-semibold text-xs text-slate-200">AJE-5: Bad Debt Provision (ECL PSAK 71)</div>
+                                    <div class="text-[10px] text-slate-400 font-mono">Penyisihan piutang macet belum dibentuk</div>
+                                </div>
+                            </div>
+                            <span class="font-mono text-xs font-bold text-rose-400">-Rp 600M</span>
+                        </div>
+                        <div class="mt-2 text-[10px] font-mono bg-black/40 p-1.5 rounded text-slate-300 border border-slate-800/80 flex justify-between">
+                            <span>(Dr) Beban Kerugian Piutang 600M | (Cr) Cadangan 600M</span>
+                            <span class="text-cyan-400">Penilaian/Alokasi</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Action Buttons: Apply All & Reset -->
+                <div class="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-slate-800">
+                    <button onclick="toggleAllAJE(true)" class="w-full py-2 px-3 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs font-mono transition flex items-center justify-center gap-1.5 shadow-md shadow-cyan-500/20">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        TERAPKAN SEMUA
+                    </button>
+                    <button onclick="toggleAllAJE(false)" class="w-full py-2 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs font-mono transition border border-slate-700 flex items-center justify-center gap-1.5">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                        RESET RIG
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Interactive Audit Education Footer Notes -->
+    <footer class="bg-slate-900/90 border-t border-borderDark px-5 py-3 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+        <div class="flex items-center gap-2 text-slate-300">
+            <span class="text-amber-400 font-bold">💡 PRINSIP AUDIT:</span>
+            <span class="font-sans text-slate-400 text-xs">
+                Opini Wajar Tanpa Modifikasian (Clean/WTP) tercapai saat sisa salah saji netto &le; Planning Materiality (Rp 613,67M).
+            </span>
+        </div>
+        <div class="text-slate-400 text-[11px]">
+            KKP B.200 · Lead Schedule PT NEM
+        </div>
+    </footer>
+</main>
+
+<!-- Informational Modal / KKP Reference -->
+<div id="infoModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-cardDark border border-slate-700 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative">
+        <button onclick="toggleInfoModal(false)" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        <div class="flex items-center space-x-2 text-cyan-400 font-mono text-xs font-bold mb-2">
+            <span>PEDOMAN AUDIT SA 320 & KKP B.200</span>
+        </div>
+        <h3 class="text-lg font-bold text-white mb-3">Memahami Inspeksi Rig B.200</h3>
+        <div class="space-y-3 text-xs text-slate-300 leading-relaxed font-sans">
+            <p>
+                <strong>1. Materialitas SA 320:</strong> Auditor menetapkan Planning Materiality (PM) sebesar Rp 613,67 Juta (5% Laba Sebelum Pajak). Jika agregat salah saji melebihi PM dan manajemen menolak penyesuaian, auditor wajib menerbitkan opini bermodifikasi (WTP dengan Pengecualian atau Opini Tidak Wajar).
+            </p>
+            <p>
+                <strong>2. Mekanisme Rig Visual:</strong> Jarum dial merefleksikan posisi salah saji kumulatif. Zona hijau adalah area di bawah toleransi materialitas, sedangkan zona merah menandakan risiko fraud atau distorsi material.
+            </p>
+            <p>
+                <strong>3. Gantry Slider:</strong> Kereta kalibrasi bergerak sepanjang sumbu rel isometrik seiring banyaknya usulan AJE yang disepakati dan diakui manajemen.
+            </p>
+        </div>
+        <div class="mt-5 pt-3 border-t border-slate-800 flex justify-end">
+            <button onclick="toggleInfoModal(false)" class="px-4 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold font-mono text-xs">
+                TUTUP PANDUAN
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Constants from KKP B.200 Data
+    const PM_THRESHOLD = 613.67; // Planning Materiality in Millions (SA 320)
+    const TE_THRESHOLD = 429.57; // Tolerable Error in Millions
+    const INITIAL_TOTAL_MISSTATEMENT = 2500.00; // Net initial misstatement: 880 + 1250 + 320 - 550 + 600 = 2500M
+
+    function toggleCheckbox(id, event) {
+        // Prevent toggle conflict if user clicked direct checkbox input
+        if (event && (event.target.tagName === 'INPUT' || event.target.tagName === 'LABEL')) {
+            return;
+        }
+        const cb = document.getElementById(id);
+        if (cb) {
+            cb.checked = !cb.checked;
+            updateAuditRig();
+        }
+    }
+
+    function updateAuditRig() {
+        const checkboxes = document.querySelectorAll('.aje-cb');
+        let totalAdjusted = 0;
+        let activeCount = 0;
+
+        checkboxes.forEach(cb => {
+            if (cb.checked) {
+                totalAdjusted += parseFloat(cb.getAttribute('data-val'));
+                activeCount++;
+            }
+        });
+
+        // Compute Remaining Net Misstatement
+        let remainingMisstatement = INITIAL_TOTAL_MISSTATEMENT - totalAdjusted;
+        if (remainingMisstatement < 0) remainingMisstatement = 0;
+
+        // Telemetry Displays
+        const ajeCounterText = document.getElementById('ajeCounterText');
+        const netMisstatementDisplay = document.getElementById('netMisstatementDisplay');
+        const profitImpactDisplay = document.getElementById('profitImpactDisplay');
+        const pmRatioDisplay = document.getElementById('pmRatioDisplay');
+        const posIndicator = document.getElementById('posIndicator');
+        const needleDegrees = document.getElementById('needleDegrees');
+
+        // Status Elements
+        const opinionStatusBadge = document.getElementById('opinionStatusBadge');
+        const conclusionTag = document.getElementById('conclusionTag');
+        const opinionDescription = document.getElementById('opinionDescription');
+
+        // SVG Kinetic Elements
+        const needleContainer = document.getElementById('needleContainer');
+        const needleStick = document.getElementById('needleStick');
+        const carriageGroup = document.getElementById('carriageGroup');
+        const warningLed = document.getElementById('warningLed');
+        const ledLabel = document.getElementById('ledLabel');
+
+        // Update Text Indicators
+        ajeCounterText.innerText = `${activeCount} / 5 AKTIF`;
+        netMisstatementDisplay.innerText = `Rp ${remainingMisstatement.toLocaleString('id-ID', {minimumFractionDigits: 2, maximumFractionDigits: 2})} M`;
+        profitImpactDisplay.innerText = remainingMisstatement > 0 
+            ? `-Rp ${remainingMisstatement.toLocaleString('id-ID', {minimumFractionDigits: 2, maximumFractionDigits: 2})} M` 
+            : `Rp 0,00 M`;
+
+        const ratioToPM = (remainingMisstatement / PM_THRESHOLD) * 100;
+        pmRatioDisplay.innerText = `${ratioToPM.toFixed(1)}% dari PM`;
+        posIndicator.innerText = `STAGE ${activeCount}/5`;
+
+        // Physical Rig Calculations
+        // Ratio 0 to 1 based on misstatement
+        const ratio = Math.min(Math.max(remainingMisstatement / INITIAL_TOTAL_MISSTATEMENT, 0), 1);
+        // Needle sweeps from -55deg (Fully clean) to +60deg (Maximum adverse)
+        const angle = -55 + (ratio * 115);
+        needleContainer.style.transform = `rotate(${angle.toFixed(1)}deg)`;
+        needleDegrees.innerText = `${angle > 0 ? '+' : ''}${angle.toFixed(1)}° [${remainingMisstatement <= PM_THRESHOLD ? 'NOMINAL' : 'ALERT'}]`;
+
+        // Shift Carriage along Gantry Isometric Rail: dx=80, dy=40 max
+        const carriageProgress = activeCount / 5;
+        const shiftX = carriageProgress * 70;
+        const shiftY = carriageProgress * 35;
+        carriageGroup.style.transform = `translate(${shiftX}px, ${shiftY}px)`;
+
+        // Opinion & Status Logic
+        if (remainingMisstatement === 0) {
+            // Completely Cleaned
+            opinionStatusBadge.innerText = "UNMODIFIED OPINION (WAJAR TANPA PENGECUALIAN / WTP)";
+            opinionStatusBadge.className = "p-3 rounded-lg border text-center font-mono font-extrabold text-sm sm:text-base tracking-wide transition-all duration-300 bg-emerald-950/40 border-emerald-500 text-emerald-400 shadow-lg shadow-emerald-950/40";
+            conclusionTag.innerText = "PASSED SA 320";
+            conclusionTag.className = "text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800";
+            opinionDescription.innerText = "Seluruh 5 usulan jurnal koreksi (AJE) telah disetujui dan dibukukan manajemen. Saldo Piutang dan Penjualan bebas dari salah saji material.";
+
+            // LED & Needle coloring
+            warningLed.setAttribute('fill', '#10b981');
+            warningLed.setAttribute('stroke', '#064e3b');
+            warningLed.className = "glow-green";
+            ledLabel.innerText = "CLEAN";
+            ledLabel.setAttribute('fill', '#34d399');
+            needleStick.setAttribute('stroke', '#10b981');
+
+            netMisstatementDisplay.className = "text-lg sm:text-xl font-extrabold text-emerald-400 mt-0.5";
+            profitImpactDisplay.className = "text-lg sm:text-xl font-extrabold text-emerald-400 mt-0.5";
+            pmRatioDisplay.className = "text-[10px] text-emerald-300 mt-1";
+
+        } else if (remainingMisstatement <= PM_THRESHOLD) {
+            // Below Planning Materiality (Tolerable)
+            opinionStatusBadge.innerText = "UNMODIFIED WITH EMPHASIS (WAJAR TANPA MODIFIKASIAN)";
+            opinionStatusBadge.className = "p-3 rounded-lg border text-center font-mono font-extrabold text-sm sm:text-base tracking-wide transition-all duration-300 bg-cyan-950/40 border-cyan-500 text-cyan-300 shadow-lg shadow-cyan-950/40";
+            conclusionTag.innerText = "UNDER PM LIMIT";
+            conclusionTag.className = "text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800";
+            opinionDescription.innerText = `Sisa salah saji (Rp ${remainingMisstatement.toFixed(2)}M) berada di bawah Planning Materiality (Rp 613,67M). Memenuhi kriteria opini Wajar Tanpa Pengecualian.`;
+
+            warningLed.setAttribute('fill', '#06b6d4');
+            warningLed.setAttribute('stroke', '#164e63');
+            warningLed.className = "glow-green";
+            ledLabel.innerText = "TOLERABLE";
+            ledLabel.setAttribute('fill', '#67e8f9');
+            needleStick.setAttribute('stroke', '#06b6d4');
+
+            netMisstatementDisplay.className = "text-lg sm:text-xl font-extrabold text-cyan-400 mt-0.5";
+            profitImpactDisplay.className = "text-lg sm:text-xl font-extrabold text-cyan-400 mt-0.5";
+            pmRatioDisplay.className = "text-[10px] text-cyan-300 mt-1";
+
+        } else if (remainingMisstatement <= (INITIAL_TOTAL_MISSTATEMENT * 0.6)) {
+            // Qualified opinion threshold
+            opinionStatusBadge.innerText = "QUALIFIED OPINION (WAJAR DENGAN PENGECUALIAN)";
+            opinionStatusBadge.className = "p-3 rounded-lg border text-center font-mono font-extrabold text-sm sm:text-base tracking-wide transition-all duration-300 bg-amber-950/40 border-amber-500 text-amber-300 shadow-lg shadow-amber-950/40";
+            conclusionTag.innerText = "MATERIAL BUT NOT PERVASIVE";
+            conclusionTag.className = "text-[10px] font-mono px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800";
+            opinionDescription.innerText = "Salah saji melebihi PM namun terbatas pada siklus pendapatan. Dampak material terhadap laporan keuangan namun belum merusak penyajian agregat.";
+
+            warningLed.setAttribute('fill', '#f59e0b');
+            warningLed.setAttribute('stroke', '#78350f');
+            warningLed.className = "";
+            ledLabel.innerText = "QUALIFIED";
+            ledLabel.setAttribute('fill', '#fbbf24');
+            needleStick.setAttribute('stroke', '#f59e0b');
+
+            netMisstatementDisplay.className = "text-lg sm:text-xl font-extrabold text-amber-400 mt-0.5";
+            profitImpactDisplay.className = "text-lg sm:text-xl font-extrabold text-rose-400 mt-0.5";
+            pmRatioDisplay.className = "text-[10px] text-amber-300 mt-1";
+
+        } else {
+            // Highly material & pervasive misstatements
+            opinionStatusBadge.innerText = "ADVERSE OPINION (TIDAK WAJAR)";
+            opinionStatusBadge.className = "p-3 rounded-lg border text-center font-mono font-extrabold text-sm sm:text-base tracking-wide transition-all duration-300 bg-rose-950/40 border-rose-600 text-rose-400 shadow-lg shadow-rose-950/40";
+            conclusionTag.innerText = "UNADJUSTED RISK";
+            conclusionTag.className = "text-[10px] font-mono px-2 py-0.5 rounded bg-rose-950 text-rose-300 border border-rose-800";
+            opinionDescription.innerText = "Salah saji kumulatif melebihi Planning Materiality (Rp 613,67M). Laporan keuangan belum menyajikan secara wajar saldo Piutang Usaha & Penjualan.";
+
+            warningLed.setAttribute('fill', '#ef4444');
+            warningLed.setAttribute('stroke', '#7f1d1d');
+            warningLed.className = "glow-red";
+            ledLabel.innerText = "FRAUD/ERR";
+            ledLabel.setAttribute('fill', '#f87171');
+            needleStick.setAttribute('stroke', '#ef4444');
+
+            netMisstatementDisplay.className = "text-lg sm:text-xl font-extrabold text-rose-400 mt-0.5";
+            profitImpactDisplay.className = "text-lg sm:text-xl font-extrabold text-rose-400 mt-0.5";
+            pmRatioDisplay.className = "text-[10px] text-rose-300 mt-1";
+        }
+    }
+
+    function toggleAllAJE(shouldApply) {
+        const checkboxes = document.querySelectorAll('.aje-cb');
+        checkboxes.forEach(cb => {
+            cb.checked = shouldApply;
+        });
+        updateAuditRig();
+    }
+
+    function toggleInfoModal(show) {
+        const modal = document.getElementById('infoModal');
+        if (show) {
+            modal.classList.remove('hidden');
+        } else {
+            modal.classList.add('hidden');
+        }
+    }
+
+    // Initialize rig telemetry state upon document loading
+    window.onload = function() {
+        updateAuditRig();
+    };
+</script>
+
+</body>
+</html>
