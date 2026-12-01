@@ -1,0 +1,42 @@
+Berikut adalah deskripsi profil perusahaan PT. ABC yang dirancang khusus untuk kebutuhan praktikum Mata Kuliah Auditing dengan latar visualisasi simulasi Isometric 3D.
+
+Profil Perusahaan: PT. ABC
+
+PT. ABC adalah perusahaan manufaktur berskala menengah yang bergerak di bidang produksi mebel (furniture) rumah tangga dan perkantoran, dengan produk unggulan berupa sofa ruang tamu. Perusahaan ini memadukan keahlian pertukangan kayu tradisional dengan teknik pelapisan (upholstery) modern untuk menghasilkan produk berkualitas tinggi.
+
+1. Struktur Material Produksi
+
+Dalam menjalankan aktivitas produksinya, PT. ABC mengelola dua kategori material utama:
+• Bahan Baku Utama (Direct Materials): Kayu solid (seperti kayu jati, mahoni, dan pinus) yang digunakan sebagai konstruksi rangka utama dan kaki sofa.
+• Bahan Penolong (Indirect Materials): Kain pelapis (fabrics), busa (foam), dakron, pegas, lem kayu, sekrup, dan paku tembak yang digunakan untuk memberikan kenyamanan serta estetika pada sofa.
+
+2. Departementalisasi Proses Produksi
+
+Untuk menjaga efisiensi dan pengendalian kualitas, lantai produksi PT. ABC dibagi menjadi 3 departemen utama yang berjalan secara berurutan:
+• Departemen Pemotongan dan Pembentukan (Cutting & Shaping): Bertugas mengolah kayu gelondongan atau papan mentah menjadi komponen rangka sofa sesuai ukuran desain. Aktivitas di sini meliputi penggergajian, penyerutan, dan pengeringan kayu.
+• Departemen Perakitan Rangka (Frame Assembly): Bertugas menggabungkan potongan-potongan kayu dari departemen sebelumnya menjadi struktur rangka sofa yang kokoh menggunakan sambungan kayu, lem, dan sekrup.
+• Departemen Pelapisan dan Penyelesaian (Upholstery & Finishing): Bertugas memasang pegas, busa, dan membungkus rangka sofa dengan bahan penolong fabrics. Departemen ini juga melakukan proses finishing pada bagian kaki kayu serta pemeriksaan kualitas akhir (Quality Control).
+
+3. Sistem Pergudangan dan Alur Fisik Persediaan
+
+Untuk mendukung pengendalian internal dan memudahkan proses stock opname selama audit, fasilitas penyimpanan PT. ABC dipisahkan secara fisik ke dalam 3 area gudang:
+• Gudang Bahan Baku (Raw Material Warehouse): Area khusus untuk menyimpan stok kayu mentah dan gulungan kain (fabrics) serta bahan penolong lainnya yang baru diterima dari pemasok (supplier) sebelum diminta oleh bagian produksi.
+• Gudang Barang Dalam Proses (Work-in-Process / WIP Warehouse): Area penyangga (buffer area) di antara departemen produksi yang digunakan untuk menyimpan sementara rangka kayu setengah jadi maupun rangka yang menunggu proses pelapisan kain.
+• Gudang Barang Jadi (Finished Goods Warehouse): Area penyimpanan steril dan rapi untuk menampung unit sofa yang telah lulus uji kualitas dan siap dikirimkan kepada pelanggan atau distributor.
+
+Panduan Visualisasi untuk Simulasi Isometric 3D
+
+Untuk keperluan pengembangan aset virtual Isometric 3D dalam praktikum audit, tata letak (layout) pabrik dapat dibagi menjadi beberapa zona visual utama agar mahasiswa dapat menelusuri jejak audit (audit trail) secara fisik:
+
+Zona Visual 3D	Elemen Visual & Aktivitas Utama	Titik Kontrol Audit (Audit Trail)
+Area Penerimaan & Gudang Bahan Baku	Truk bongkar muat, rak kayu balok, gulungan kain warna-warni, dan staf gudang memegang papan jalan (clipboard).	Pemeriksaan Laporan Penerimaan Barang (LPB) dan kesesuaian fisik dengan surat jalan pemasok.
+Lantai Produksi (3 Departemen)	Mesin gergaji/serut di area 1, meja kerja perakitan rangka di area 2, serta mesin jahit dan meja upholstery di area 3.	Observasi pemakaian bahan baku (Bukti Permintaan Bahan) dan pencatatan jam kerja langsung.
+Gudang Barang Dalam Proses (WIP)	Tumpukan rangka kayu sofa tanpa busa/kain yang diberi label batch produksi.	Penilaian tingkat penyelesaian persediaan WIP pada saat cut-off periode akuntansi.
+Gudang Barang Jadi & Pengiriman	Sofa jadi yang terbungkus plastik pelindung, tersusun di rak palet besar menuju pintu loading dock.	Pengujian pisah batas (cut-off) penjualan melalui pencocokan Surat Jalan dan Faktur Penjualan.
+Kantor Administrasi & Akuntansi	Ruangan berdinding kaca di lantai mezzanine yang mengawasi lantai produksi, berisi komputer dan lemari arsip.	Pemeriksaan dokumen pembukuan, kartu persediaan, jurnal, dan otorisasi transaksi.
+
+Apakah Anda membutuhkan tambahan detail untuk melengkapi skenario praktikum ini, seperti:
+• Struktur organisasi dan pemisahan tugas (segregation of duties) untuk uji pengendalian internal?
+• Contoh temuan audit (audit findings) atau kecurangan (fraud) yang bisa disisipkan ke dalam simulasi 3D?
+• Daftar dokumen transaksi utama yang digunakan di setiap gudang dan departemen?
+Silakan beri tahu bagian mana yang ingin Anda kembangkan lebih lanjut.
