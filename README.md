@@ -52,4 +52,25 @@ Fokus pada logika berpikir siklus audit, simulasi kasus, serta penyusunan Kertas
   * `anatomi interaktif` *(HTML)*
   * `livebook 3D` *(HTML)*
 
-### 📁 [Pert
+### 📁 [Pertemuan 4 — Audit Sampling (Chapter 17 & MUS)](./PERTEMUAN%204)
+* **Aplikasi Web:** [PT ABC Audit Sampling App](https://pt-abc-sebastian-294-audit-f.ai.studio/)
+* **Daftar File:**
+  * `Aplikasi Game Chapter 17` *(Word)*
+  * `Audit Sampling Chapter 17` *(Word)*
+  * `Audit Sampling MUS` *(Word)*
+  * `belajar-isometric` *(TXT)*
+  * `Diagram_Arsitektur_Sistem_Audit_Sam...` *(HTML)*
+  * `Laporan III` *(PDF)*
+  * `Living_Book_3D_Interaktif__Audit_Sam...` *(HTML)*
+
+### 📁 [Pertemuan 5 — Diorama Interaktif 3D KKP B200](./PERTEMUAN%205)
+* **Aplikasi Web:** [Diorama Interaktif 3D KKP B200 – KAP](https://sites.google.com/view/dioramainteraktif3dkkpb200-kap/full-page-embed)
+* **Daftar File & Folder:**
+  * `03_ALL_DIORAMA_CORE_FILES (1)` *(Folder)*
+  * `HASIL DIORAMA PERTEMUAN 5` *(Word)*
+  * `archive (1)`, `film (1)`, `performance (1)`, `SKILL (8) (1)`, `sound (1)`, `story (1)`, `voice (1)` *(Markdown)*
+
+### 📁 [Pertemuan 6 — Video Visualisasi Siklus Penjualan Barang](./PERTEMUAN%206)
+* **Tautan Video:** [Tonton Video di Google Drive](https://drive.google.com/file/d/1N_3f9pKiCzKbOIFg50TZ3NCLS7HVR4Aw/view?usp=sharing)
+* **Daftar File:**
+  * `Hasil Video` *(Video)*
